@@ -64,7 +64,7 @@ FLIRT 匹配仅重命名默认占位名称函数（`sub_*`）并标记 `FUNC_LIB
 - **LLVM 23.1.5**（`C:\Program Files\LLVM\bin\`）：`llvm-objdump`、`llvm-readobj`、`llvm-nm`、`llvm-strings`、`llvm-size`、`llvm-objcopy`、`llvm-cxxfilt`、`llvm-pdbutil`、`llvm-symbolizer`、`lldb`、`lldb-server`、`clang`、`clang++`、`lld-link`、`ld.lld`、`wasm-ld`（未附带 `llvm-readelf`、`llvm-dwarfdump`、`llvm-mc`；`llvm-cxxfilt` 仅支持 GNU/Itanium）
 - **Ghidra 12.2**（`C:\Users\apoint123\AppData\Local\Programs\ghidra_12.2_PUBLIC\` 及其 `support\`）：`ghidraRun`、`analyzeHeadless`、`pyghidraRun`（均为 `.bat`；其余工具见上节）
 - **语言与生态**：`ilspycmd`、`go`（含 `go version -m`、`go tool objdump`、`go tool nm`）、`rustc`、`cargo`、`dotnet`、`apktool`
-- **通用与辅助**：`openssl`、`sqlite3`、`adb`、`mitmdump` / `mitmproxy`、`od`（`PATH` 中 `link.exe` 为 `C:\Program Files\coreutils\bin\link.exe`）
+- **通用与辅助**：`openssl`、`sqlite3`、`adb`、`mitmdump` / `mitmproxy`、`od`
 
 ### 不在 `PATH`（需完整路径）
 
