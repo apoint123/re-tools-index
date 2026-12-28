@@ -1,18 +1,16 @@
 ---
-name: ida-re
-description: 本机逆向工程工具与资源索引：IDA Pro 9.5 (idalib / FLIRT / flair) 及 LLVM (llvm-objdump 等)、MSVC/WinDbg、.NET/Wasm 与 Python 分析工具路径。
+name: re-tools-index
+description: 本机已安装的、逆向所需的所有分析工具和资源索引。需要对软件进行逆向分析时使用。
 ---
 
 # 本机逆向工具与资源索引
-
-本机已安装 IDA Pro 9.5，可自行查阅 API 并直接调用原生 `idalib` 与 IDAPython，同时备有以下本机逆向工具与库。
 
 ## idalib 与 IDAPython
 
 - **IDA 安装目录**：`C:\Program Files\IDA Professional 9.5\`
 - **idalib 目录**：`C:\Program Files\IDA Professional 9.5\idalib\`（包含 `README.txt`、`examples\`、`python\`）
 - **IDAPython 模块目录**：`C:\Program Files\IDA Professional 9.5\python\`
-- **Python 包**：系统默认 `python`（3.14）已安装并激活 `idapro`（可直接 `import idapro`），并装有 `ida-domain`
+- **Python 包**：系统默认 `python` 已安装并激活 `idapro`（可直接 `import idapro`），并装有 `ida-domain`
 - **IDA 配套工具**（位于 IDA 安装目录下）：
   - `idat.exe`
   - `tools\flair\`：`pcf.exe`、`pelf.exe`、`pmacho.exe`、`plb.exe`、`sigmake.exe`、`dumpsig.exe`、`go2pat\`
@@ -42,11 +40,22 @@ FLIRT 匹配仅重命名默认占位名称函数（`sub_*`）并标记 `FUNC_LIB
 
 - **Rust 工具链版本线索**：二进制内通常残留 `/rustc/<40位 commit>/library/...` 路径字符串，可通过该 commit 对应工具链版本来筛选 `rust_<ver>_<triple>.sig`。
 
+## Ghidra 12.2
+
+- **安装目录**：`C:\Users\apoint123\AppData\Local\Programs\ghidra_12.2_PUBLIC\`
+- **无头分析**：`support\analyzeHeadless.bat`
+- **PyGhidra**：`support\pyghidraRun.bat`；Python 包位于 `Ghidra\Features\PyGhidra\pypkg\`
+- **其他自带工具**（`support\`）：`sleigh.bat`、`bsim.bat`、`buildGhidraJar.bat`、`launch.bat`、`ghidraDebug.bat`、`convertStorage.bat`、`createPdbXmlFiles.bat`、`updateServerAllowList.bat`
+- **用户数据**：`%APPDATA%\ghidra\ghidra_12.2_PUBLIC\`，`symbols\win64\` 存放导入时生成的 Windows 导出符号缓存，`tools\` 保存工具配置
+- **脚本目录**：用户脚本默认 `%APPDATA%\ghidra\ghidra_12.2_PUBLIC\ghidra_scripts\`（按需创建）；无头模式可用 `-scriptPath` 指定外部目录
+- **项目文件**：`.gpr` 与 `.rep\` 成对出现，无头与 GUI 可共用同一项目目录
+
 ## 本机工具索引
 
 ### 已在 `PATH`
 
 - **LLVM 23.1.5**（`C:\Program Files\LLVM\bin\`）：`llvm-objdump`、`llvm-readobj`、`llvm-nm`、`llvm-strings`、`llvm-size`、`llvm-objcopy`、`llvm-cxxfilt`、`llvm-pdbutil`、`llvm-symbolizer`、`lldb`、`lldb-server`、`clang`、`clang++`、`lld-link`、`ld.lld`、`wasm-ld`（未附带 `llvm-readelf`、`llvm-dwarfdump`、`llvm-mc`；`llvm-cxxfilt` 仅支持 GNU/Itanium）
+- **Ghidra 12.2**（`C:\Users\apoint123\AppData\Local\Programs\ghidra_12.2_PUBLIC\` 及其 `support\`）：`ghidraRun`、`analyzeHeadless`、`pyghidraRun`（均为 `.bat`；其余工具见上节）
 - **语言与生态**：`ilspycmd`、`go`（含 `go version -m`、`go tool objdump`、`go tool nm`）、`rustc`、`cargo`、`dotnet`
 - **通用与辅助**：`openssl`、`sqlite3`、`adb`、`mitmdump` / `mitmproxy`、`od`（`PATH` 中 `link.exe` 为 `C:\Program Files\coreutils\bin\link.exe`）
 
@@ -61,6 +70,6 @@ FLIRT 匹配仅重命名默认占位名称函数（`sub_*`）并标记 `FUNC_LIB
   - `C:\Users\apoint123\Tools\wabt-1.0.41\bin\`：`wasm-objdump`、`wasm2wat`、`wasm-decompile`、`wasm2c`、`wasm-strip`、`wasm-validate`
   - `C:\Users\apoint123\Tools\binaryen-version_130\bin\`：`wasm-dis`、`wasm-as`、`wasm-opt`、`wasm2js`
 
-### Python 分析库（默认 `python` 3.14 环境）
+### Python 分析库
 
 - `pefile`、`dnfile`、`kaitaistruct`、`idapro`、`ida_domain`、`Crypto`（`pycryptodome`）、`Cryptodome`（`pycryptodomex`）、`zstandard`、`frida`
